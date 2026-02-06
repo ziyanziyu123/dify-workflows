@@ -1,0 +1,2065 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 学习规划大师
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.18@959677bb0c4753407cd1143d5e1548b8de416eb5b38993fcf4630b79d9033e2e
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables:
+  - description: 是否完成总结，默认未完成为0
+    id: e53b9c6d-e2be-4896-8368-44cbb061f8b1
+    name: finsh
+    selector:
+    - conversation
+    - finsh
+    value: 0
+    value_type: number
+  - description: 是否是首轮对话,0表示是首轮，1表示部署
+    id: 23321bb3-5f00-4d43-bfb7-438956c54cee
+    name: first_message
+    selector:
+    - conversation
+    - first_message
+    value: 0
+    value_type: number
+  - description: 用户感兴趣的领域
+    id: c72dd1a3-7c3d-41ef-af39-a48dbab829e2
+    name: Field_of_study
+    selector:
+    - conversation
+    - Field_of_study
+    value: ''
+    value_type: string
+  - description: 用户的学习目标
+    id: fc4c5b4f-4d11-4ff6-8e65-83fa677807f1
+    name: Learning_objective
+    selector:
+    - conversation
+    - Learning_objective
+    value: ''
+    value_type: string
+  - description: 用户平日的学习时长
+    id: 0b7f90ba-0290-43a0-b302-3338416974dd
+    name: Learning_time
+    selector:
+    - conversation
+    - Learning_time
+    value: ''
+    value_type: string
+  - description: 用户当前水平
+    id: 9873abb7-0e28-4e9a-8e7d-688286742be6
+    name: Skill_level
+    selector:
+    - conversation
+    - Skill_level
+    value: ''
+    value_type: string
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: 我是一个测评助手，将对你进行测评
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: assigner
+      id: 1752724657808-source-1752732800655-target
+      selected: false
+      source: '1752724657808'
+      sourceHandle: source
+      target: '1752732800655'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1752724560918-source-1752733371524-target
+      selected: false
+      source: '1752724560918'
+      sourceHandle: source
+      target: '1752733371524'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: parameter-extractor
+      id: 1752733371524-true-1752724657808-target
+      selected: false
+      source: '1752733371524'
+      sourceHandle: 'true'
+      target: '1752724657808'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: if-else
+      id: 1752732800655-source-1752733497503-target
+      selected: false
+      source: '1752732800655'
+      sourceHandle: source
+      target: '1752733497503'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1752733497503-true-1752733942630-target
+      selected: false
+      source: '1752733497503'
+      sourceHandle: 'true'
+      target: '1752733942630'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1752733497503-2ffe85ee-3371-4136-8965-eb8b08fabef2-1752733945184-target
+      selected: false
+      source: '1752733497503'
+      sourceHandle: 2ffe85ee-3371-4136-8965-eb8b08fabef2
+      target: '1752733945184'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1752733497503-018f9afd-e280-4a7f-85ac-f2386666f1e9-1752733949421-target
+      selected: false
+      source: '1752733497503'
+      sourceHandle: 018f9afd-e280-4a7f-85ac-f2386666f1e9
+      target: '1752733949421'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1752733497503-e7f9f403-13c9-4e16-a6a3-f9ca66512789-1752733951711-target
+      selected: false
+      source: '1752733497503'
+      sourceHandle: e7f9f403-13c9-4e16-a6a3-f9ca66512789
+      target: '1752733951711'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1752733942630-source-1752734177216-target
+      selected: false
+      source: '1752733942630'
+      sourceHandle: source
+      target: '1752734177216'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1752733945184-source-1752734586199-target
+      selected: false
+      source: '1752733945184'
+      sourceHandle: source
+      target: '1752734586199'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1752733949421-source-1752734618757-target
+      selected: false
+      source: '1752733949421'
+      sourceHandle: source
+      target: '1752734618757'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1752733951711-source-1752734725103-target
+      selected: false
+      source: '1752733951711'
+      sourceHandle: source
+      target: '1752734725103'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: llm
+      id: 1752734177216-source-1752734886629-target
+      selected: false
+      source: '1752734177216'
+      sourceHandle: source
+      target: '1752734886629'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: llm
+      id: 1752734586199-source-1752734886629-target
+      selected: false
+      source: '1752734586199'
+      sourceHandle: source
+      target: '1752734886629'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: llm
+      id: 1752734618757-source-1752734886629-target
+      selected: false
+      source: '1752734618757'
+      sourceHandle: source
+      target: '1752734886629'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: llm
+      id: 1752734725103-source-1752734886629-target
+      selected: false
+      source: '1752734725103'
+      sourceHandle: source
+      target: '1752734886629'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1752734886629-source-1752735306736-target
+      selected: false
+      source: '1752734886629'
+      sourceHandle: source
+      target: '1752735306736'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1752735306736-false-1752735499385-target
+      selected: false
+      source: '1752735306736'
+      sourceHandle: 'false'
+      target: '1752735499385'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 1752735499385-source-1752735891360-target
+      selected: false
+      source: '1752735499385'
+      sourceHandle: source
+      target: '1752735891360'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 1752735891360-source-1752735601297-target
+      selected: false
+      source: '1752735891360'
+      sourceHandle: source
+      target: '1752735601297'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1752733371524-false-1752733497503-target
+      selected: false
+      source: '1752733371524'
+      sourceHandle: 'false'
+      target: '1752733497503'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: answer
+      id: 1752736658361-2-1752736668573-target
+      selected: false
+      source: '1752736658361'
+      sourceHandle: '2'
+      target: '1752736668573'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1752733497503-false-1752737173247-target
+      selected: false
+      source: '1752733497503'
+      sourceHandle: 'false'
+      target: '1752737173247'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1752737173247-true-17527358047740-target
+      selected: false
+      source: '1752737173247'
+      sourceHandle: 'true'
+      target: '17527358047740'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: assigner
+      id: 17527358047740-source-17527372226990-target
+      selected: false
+      source: '17527358047740'
+      sourceHandle: source
+      target: '17527372226990'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 17527372226990-source-1752735813478-target
+      selected: false
+      source: '17527372226990'
+      sourceHandle: source
+      target: '1752735813478'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: question-classifier
+      id: 1752737173247-false-1752736658361-target
+      selected: false
+      source: '1752737173247'
+      sourceHandle: 'false'
+      target: '1752736658361'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: agent
+      id: 1752736658361-1752738232214-1752738297295-target
+      source: '1752736658361'
+      sourceHandle: '1752738232214'
+      target: '1752738297295'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: agent
+        targetType: answer
+      id: 1752738297295-source-1752738300708-target
+      source: '1752738297295'
+      sourceHandle: source
+      target: '1752738300708'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: code
+      id: 1752736658361-1-1752738677185-target
+      source: '1752736658361'
+      sourceHandle: '1'
+      target: '1752738677185'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1752738677185-source-17527389889570-target
+      source: '1752738677185'
+      sourceHandle: source
+      target: '17527389889570'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: assigner
+      id: 17527389889570-source-1752739068120-target
+      source: '17527389889570'
+      sourceHandle: source
+      target: '1752739068120'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: assigner
+        targetType: answer
+      id: 1752739068120-source-1752737499041-target
+      source: '1752739068120'
+      sourceHandle: source
+      target: '1752737499041'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1752735306736-true-1752740558851-target
+      source: '1752735306736'
+      sourceHandle: 'true'
+      target: '1752740558851'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: answer
+      id: 1752740558851-source-1752740550572-target
+      source: '1752740558851'
+      sourceHandle: source
+      target: '1752740550572'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: template-transform
+      id: 1752740550572-source-1752741022949-target
+      source: '1752740550572'
+      sourceHandle: source
+      target: '1752741022949'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: answer
+      id: 1752741022949-source-answer-target
+      source: '1752741022949'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 54
+      id: '1752724560918'
+      position:
+        x: -675.0340457425352
+        y: 456.5037098674155
+      positionAbsolute:
+        x: -675.0340457425352
+        y: 456.5037098674155
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#1752741022949.output#}}'
+        desc: ''
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 105
+      id: answer
+      position:
+        x: 4504.688938455403
+        y: 357.8903757891099
+      positionAbsolute:
+        x: 4504.688938455403
+        y: 357.8903757891099
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        instruction: '请根据用户的问题提取相关参数。
+
+          1. 注意请仔细判断学习领域和学习目标的区别。
+
+          学习目标需要用户提供确切想要达到的技术高度，而非笼统的学习意向，如果是笼统的意向请忽略 objective 变量的提取。|'
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        parameters:
+        - description: 用户希望学习了解的领域
+          name: profession
+          required: false
+          type: string
+        - description: 用户的学习目标
+          name: objective
+          required: false
+          type: string
+        - description: 用户当前的水平
+          name: level
+          required: false
+          type: string
+        - description: 用户平日的学习时长
+          name: time
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: prompt
+        selected: true
+        title: 参数提取器
+        type: parameter-extractor
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752724657808'
+      position:
+        x: 148.46027745800734
+        y: 315.5843809174778
+      positionAbsolute:
+        x: 148.46027745800734
+        y: 315.5843809174778
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1752724657808'
+          - level
+          variable_selector:
+          - conversation
+          - Skill_level
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1752724657808'
+          - profession
+          variable_selector:
+          - conversation
+          - Field_of_study
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1752724657808'
+          - objective
+          variable_selector:
+          - conversation
+          - Learning_objective
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1752724657808'
+          - time
+          variable_selector:
+          - conversation
+          - Learning_time
+          write_mode: over-write
+        - input_type: constant
+          operation: set
+          value: 1
+          variable_selector:
+          - conversation
+          - first_message
+          write_mode: over-write
+        selected: false
+        title: 变量赋值
+        type: assigner
+        version: '2'
+      height: 200
+      id: '1752732800655'
+      position:
+        x: 566.364404506369
+        y: 305.97733704418914
+      positionAbsolute:
+        x: 566.364404506369
+        y: 305.97733704418914
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '='
+            id: 890001ff-47fb-4413-8e31-8fd6dabb4237
+            value: '0'
+            varType: number
+            variable_selector:
+            - conversation
+            - first_message
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 126
+      id: '1752733371524'
+      position:
+        x: -270.7939045181417
+        y: 456.5037098674155
+      positionAbsolute:
+        x: -270.7939045181417
+        y: 456.5037098674155
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: d9fb36e1-38d8-4203-b978-809b5045da72
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - Field_of_study
+          id: 'true'
+          logical_operator: and
+        - case_id: 2ffe85ee-3371-4136-8965-eb8b08fabef2
+          conditions:
+          - comparison_operator: empty
+            id: 8b6e4902-2ad4-43e3-93f3-d54895d94448
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - Learning_objective
+          id: 2ffe85ee-3371-4136-8965-eb8b08fabef2
+          logical_operator: and
+        - case_id: 018f9afd-e280-4a7f-85ac-f2386666f1e9
+          conditions:
+          - comparison_operator: empty
+            id: c0ce517d-344c-4f96-8b56-745d6ac10265
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - Learning_time
+          id: 018f9afd-e280-4a7f-85ac-f2386666f1e9
+          logical_operator: and
+        - case_id: e7f9f403-13c9-4e16-a6a3-f9ca66512789
+          conditions:
+          - comparison_operator: empty
+            id: 94ad5bd7-d751-481a-9944-2b13ea0eda11
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - Learning_time
+          id: e7f9f403-13c9-4e16-a6a3-f9ca66512789
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 信息收集判断
+        type: if-else
+      height: 270
+      id: '1752733497503'
+      position:
+        x: 883.3473905702749
+        y: 668.267223594628
+      positionAbsolute:
+        x: 883.3473905702749
+        y: 668.267223594628
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 7d5df1b3-e296-4ae8-8c8e-c81ac9f05849
+          role: system
+          text: '<instructions>
+
+            1.从聊天记录中提取用户提到的学习领域。
+
+            2.如果用户在多条聊天记录中提到学习领域,提取最新的
+
+            条记录中的学习领域。
+
+            3.如果聊天记录中没有提到用户自己的学习领域,则输出
+
+            null.
+
+            4.输出结果时,不要包含任何XML标签。
+
+            注意事项:
+
+            -确保提取是用户明确提到的自身感兴趣的学习领域。
+
+            -如果用户没有提到自身的学习领域,输出null。
+
+            确保输出的格式清晰且易于理解。
+
+            </instructions>'
+        selected: false
+        title: 领域提取
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752733942630'
+      position:
+        x: 1259.4743727275609
+        y: 287.53309567969535
+      positionAbsolute:
+        x: 1259.4743727275609
+        y: 287.53309567969535
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: dfcb13e7-1ed7-43f0-81d9-5591df36b69d
+          role: system
+          text: '<instructions>
+
+            1.从聊天记录中提取用户提到的学习目标。
+
+            2.如果用户在多条聊天记录中提到学习目标,提取最新的
+
+            条记录中的学习目标。
+
+            3.如果聊天记录中没有提到用户自己的学习目标,则输出
+
+            null.
+
+            4.输出结果时,不要包含任何XML标签。
+
+            注意事项:
+
+            -确保提取是用户明确提到的自身的学习目标。
+
+            -如果用户没有提到自身的学习目标,输出null。
+
+            确保输出的格式清晰且易于理解。
+
+            </instructions>'
+        selected: false
+        title: 目标提取
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752733945184'
+      position:
+        x: 1252.364404506369
+        y: 444.5843809174778
+      positionAbsolute:
+        x: 1252.364404506369
+        y: 444.5843809174778
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 66821787-362f-42b1-b291-3c65d31bd2af
+          role: system
+          text: '<instructions>
+
+            1.从聊天记录中提取用户提到的学习时长。
+
+            2.如果用户在多条聊天记录中提到学习时长,提取最新的
+
+            条记录中的学习时长。
+
+            3.如果聊天记录中没有提到用户自己的学习时长,则输出
+
+            null.
+
+            4.输出结果时,不要包含任何XML标签。
+
+            注意事项:
+
+            -确保提取是用户明确提到的自身的学习时长。
+
+            -如果用户没有提到自身的学习时长,输出null。
+
+            确保输出的格式清晰且易于理解。
+
+            </instructions>'
+        selected: false
+        title: 时长提取
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752733949421'
+      position:
+        x: 1252.364404506369
+        y: 562.2672235946281
+      positionAbsolute:
+        x: 1252.364404506369
+        y: 562.2672235946281
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 2f5fe06a-c3ac-4428-b0e6-95eed26b5bb3
+          role: system
+          text: '<instructions>
+
+            1.从聊天记录中提取用户提到的当前学习水平。
+
+            2.如果用户在多条聊天记录中提到当前学习水平,提取最新的条记录中的当前学习水平。
+
+            3.如果聊天记录中没有提到用户自己的当前学习水平,则输出null.
+
+            4.输出结果时,不要包含任何XML标签。
+
+            注意事项:
+
+            -确保提取是用户明确提到的自身的当前学习水平。
+
+            -如果用户没有提到自身的当前学习水平,输出null。
+
+            确保输出的格式清晰且易于理解。
+
+            </instructions>'
+        selected: false
+        title: 水平提取
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752733951711'
+      position:
+        x: 1252.364404506369
+        y: 702.5843809174778
+      positionAbsolute:
+        x: 1252.364404506369
+        y: 702.5843809174778
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1752733942630'
+          - text
+          variable_selector:
+          - conversation
+          - Field_of_study
+          write_mode: over-write
+        selected: false
+        title: 更新领域
+        type: assigner
+        version: '2'
+      height: 88
+      id: '1752734177216'
+      position:
+        x: 1631.247575672386
+        y: 282.9383022597072
+      positionAbsolute:
+        x: 1631.247575672386
+        y: 282.9383022597072
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1752733945184'
+          - text
+          variable_selector:
+          - conversation
+          - Learning_objective
+          write_mode: over-write
+        selected: false
+        title: 更新目标
+        type: assigner
+        version: '2'
+      height: 88
+      id: '1752734586199'
+      position:
+        x: 1608.5974383041364
+        y: 436.74942584781274
+      positionAbsolute:
+        x: 1608.5974383041364
+        y: 436.74942584781274
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1752733949421'
+          - text
+          variable_selector:
+          - conversation
+          - Learning_time
+          write_mode: over-write
+        selected: false
+        title: 更新时长
+        type: assigner
+        version: '2'
+      height: 88
+      id: '1752734618757'
+      position:
+        x: 1614.7071149697595
+        y: 562.2672235946281
+      positionAbsolute:
+        x: 1614.7071149697595
+        y: 562.2672235946281
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1752733951711'
+          - text
+          variable_selector:
+          - conversation
+          - Skill_level
+          write_mode: over-write
+        selected: false
+        title: 更新水平
+        type: assigner
+        version: '2'
+      height: 88
+      id: '1752734725103'
+      position:
+        x: 1578.1281685887723
+        y: 702.5843809174778
+      positionAbsolute:
+        x: 1578.1281685887723
+        y: 702.5843809174778
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 37003078-2670-476b-9cbd-c90b84f4e553
+          role: system
+          text: '<instructions>
+
+            1.接收输入的Field_of_study, Learning_objective,
+
+            Learning_time和 Skill_level 变量.
+
+            2.检查每个变量是否为空值。
+
+            3.如果Field_of_study为空,输出提供自学兴趣
+
+            领域相关信息。
+
+            4.如果Learning_objective为空,输出提供学习
+
+            目标相关信息。
+
+            5.如果Leaming_time为空,输出提醒用户提供自身每日
+
+            平均学习时长相关信息。
+
+            6.如果Skill_level 为空,输出提醒用户提供自
+
+            身当前的水平相关信息。
+
+            7.如果所有变量都不为空,输出确认信息,表示所有必要信
+
+            息都已提供。|
+
+            8.作为学习规划师,输出为礼貌且亲切的询问用户的口吻,
+
+            且内容简洁明了,不应包含任何XML标签。
+
+            9.询问参考:"您还没说您的(学习领域)是什么?请进一步详
+
+            细描述您的(学习偏好),以便我为您制定更适合您的学习计
+
+            划"
+
+            </instructions>'
+        - id: b97a2568-00d6-4b6a-a0f3-4baf4588f2bd
+          role: user
+          text: '<用户信息>
+
+            学习领域: {{#conversation.Field_of_study#}}
+
+            学习目标: {{#conversation.Learning_objective#}}
+
+            学习时长: {{#conversation.Learning_time#}}
+
+            当前水平: {{#conversation.Skill_level#}}'
+        selected: false
+        title: 询问领域
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752734886629'
+      position:
+        x: 2055.7717529001957
+        y: 444.5843809174778
+      positionAbsolute:
+        x: 2055.7717529001957
+        y: 444.5843809174778
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: b7bf1e3d-eef2-49a7-b472-75eae9f04800
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - Field_of_study
+          - comparison_operator: empty
+            id: 7abf0379-6720-4a33-80e2-7928ec254f3b
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - Learning_objective
+          - comparison_operator: empty
+            id: 9b915563-c295-40dd-bb74-a541706d3755
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - Learning_time
+          - comparison_operator: empty
+            id: 17cc15d0-ad71-4c47-a962-47e7bdd6866e
+            value: ''
+            varType: string
+            variable_selector:
+            - conversation
+            - Skill_level
+          - comparison_operator: contains
+            id: 18293726-d645-46ed-9221-ae1e5a3622ee
+            value: 'null'
+            varType: string
+            variable_selector:
+            - conversation
+            - Field_of_study
+          - comparison_operator: contains
+            id: b3acc1c8-ca33-4434-bdb4-799a31f24a4a
+            value: 'null'
+            varType: string
+            variable_selector:
+            - conversation
+            - Learning_objective
+          - comparison_operator: contains
+            id: 24948233-2cb4-490b-9d68-67a731d2388d
+            value: 'null'
+            varType: string
+            variable_selector:
+            - conversation
+            - Learning_time
+          - comparison_operator: contains
+            id: 71f3d004-3d19-41a9-98dc-6dadcf483c51
+            value: 'null'
+            varType: string
+            variable_selector:
+            - conversation
+            - Skill_level
+          id: 'true'
+          logical_operator: or
+        desc: ''
+        selected: false
+        title: 条件分支 3
+        type: if-else
+      height: 308
+      id: '1752735306736'
+      position:
+        x: 2450.1128028272547
+        y: 444.5843809174778
+      positionAbsolute:
+        x: 2450.1128028272547
+        y: 444.5843809174778
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: e1f2d313-f08f-49ae-8de3-8df8f6728a29
+          role: system
+          text: '<instructions>
+
+            1.结合用户提供的学习领域、学习目标、每日平均学习时长
+
+            以及当前的技能水平为用户提供详细的自学提升规划。
+
+            2.输出逻辑性较强的结构化结果,不要包含任何XML标签。
+
+            </instructions>'
+        - id: c7c6a0f6-7fb9-42c1-99ba-3bc6cc12beda
+          role: user
+          text: '<用户信息>
+
+            学习领域: {{#conversation.Field_of_study#}}
+
+            学习目标: {{#conversation.Learning_objective#}}
+
+            学习时长: {{#conversation.Learning_time#}}
+
+            当前水平: {{#conversation.Skill_level#}}'
+        selected: false
+        title: 学习规划总结
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752735499385'
+      position:
+        x: 2972.1478577544863
+        y: 745.1360737525825
+      positionAbsolute:
+        x: 2972.1478577544863
+        y: 745.1360737525825
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#1752735499385.text#}}'
+        desc: ''
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 105
+      id: '1752735601297'
+      position:
+        x: 3783.144694675105
+        y: 755.9409946448535
+      positionAbsolute:
+        x: 3783.144694675105
+        y: 755.9409946448535
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: e1f2d313-f08f-49ae-8de3-8df8f6728a29
+          role: system
+          text: '<instructions>
+
+            1.结合用户提供的学习领域、学习目标、每日平均学习时长
+
+            以及当前的技能水平为用户提供详细的自学提升规划。
+
+            2.输出逻辑性较强的结构化结果,不要包含任何XML标签。
+
+            </instructions>'
+        - id: c7c6a0f6-7fb9-42c1-99ba-3bc6cc12beda
+          role: user
+          text: '<用户信息>
+
+            学习领域: {{#conversation.Field_of_study#}}
+
+            学习目标: {{#conversation.Learning_objective#}}
+
+            学习时长: {{#conversation.Learning_time#}}
+
+            当前水平: {{#conversation.Skill_level#}}'
+        selected: false
+        title: 学习规划总结 (1)
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '17527358047740'
+      position:
+        x: 1557.319613355574
+        y: 1162.1416181912473
+      positionAbsolute:
+        x: 1557.319613355574
+        y: 1162.1416181912473
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#17527358047740.text#}}'
+        desc: ''
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 105
+      id: '1752735813478'
+      position:
+        x: 2480.053118116114
+        y: 1182.119857207357
+      positionAbsolute:
+        x: 2480.053118116114
+        y: 1182.119857207357
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: constant
+          operation: set
+          value: 1
+          variable_selector:
+          - conversation
+          - finsh
+          write_mode: over-write
+        selected: false
+        title: 变量赋值 6
+        type: assigner
+        version: '2'
+      height: 88
+      id: '1752735891360'
+      position:
+        x: 3344.679316579314
+        y: 745.1360737525825
+      positionAbsolute:
+        x: 3344.679316579314
+        y: 745.1360737525825
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        classes:
+        - id: '1'
+          name: 用户希望修改，拟定自学规划总结的分支
+        - id: '2'
+          name: 和自学规划提升不相干的话题
+        - id: '1752738232214'
+          name: 用户针对当前学习规划进一步进行细节上的询问，比如学习方法，学习路径，学习安排。
+        desc: ''
+        instructions: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        query_variable_selector:
+        - '1752724560918'
+        - sys.query
+        selected: false
+        title: 问题分类器
+        topics: []
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 258
+      id: '1752736658361'
+      position:
+        x: 1578.1281685887723
+        y: 1613.2459643577995
+      positionAbsolute:
+        x: 1578.1281685887723
+        y: 1613.2459643577995
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: 我是学习规划助手，如果是不相关的话题，我是很难回答你的。
+        desc: ''
+        selected: false
+        title: 直接回复 5
+        type: answer
+        variables: []
+      height: 118
+      id: '1752736668573'
+      position:
+        x: 2048.597438304136
+        y: 1759.9634232327246
+      positionAbsolute:
+        x: 2048.597438304136
+        y: 1759.9634232327246
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '='
+            id: 9a067009-b9d1-437e-bdf3-21b857376853
+            value: '0'
+            varType: number
+            variable_selector:
+            - conversation
+            - finsh
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支 4
+        type: if-else
+      height: 126
+      id: '1752737173247'
+      position:
+        x: 1203.2393437423664
+        y: 1241.1159423633012
+      positionAbsolute:
+        x: 1203.2393437423664
+        y: 1241.1159423633012
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: constant
+          operation: set
+          value: 1
+          variable_selector:
+          - conversation
+          - finsh
+          write_mode: over-write
+        selected: false
+        title: 变量赋值 6 (1)
+        type: assigner
+        version: '2'
+      height: 88
+      id: '17527372226990'
+      position:
+        x: 2063.081901731506
+        y: 1182.119857207357
+      positionAbsolute:
+        x: 2063.081901731506
+        y: 1182.119857207357
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: 重新拟定要求，数据已经清除
+        desc: ''
+        selected: false
+        title: 直接回复 6
+        type: answer
+        variables: []
+      height: 102
+      id: '1752737499041'
+      position:
+        x: 3120.5974383041334
+        y: 1346.9634232327262
+      positionAbsolute:
+        x: 3120.5974383041334
+        y: 1346.9634232327262
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: '{{#sys.query#}}'
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: deepseek-chat
+              model_type: llm
+              provider: langgenius/deepseek/deepseek
+              type: model-selector
+          query:
+            type: constant
+            value: '{{#sys.query#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 获取时间戳
+              parameters:
+                localtime:
+                  auto: 1
+                  value: null
+                timezone:
+                  auto: 1
+                  value: null
+              provider_name: time
+              provider_show_name: time
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: localtime, such as 2024-1-1 0:0:0
+                  ja_JP: localtime, such as 2024-1-1 0:0:0
+                  pt_BR: localtime, such as 2024-1-1 0:0:0
+                  zh_Hans: 本地时间，比如 2024-1-1 0:0:0
+                label:
+                  en_US: localtime
+                  ja_JP: localtime
+                  pt_BR: localtime
+                  zh_Hans: 本地时间
+                llm_description: null
+                max: null
+                min: null
+                name: localtime
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: Asia/Shanghai
+                form: llm
+                human_description:
+                  en_US: Timezone, such as Asia/Shanghai
+                  ja_JP: Timezone, such as Asia/Shanghai
+                  pt_BR: Timezone, such as Asia/Shanghai
+                  zh_Hans: 时区，比如 Asia/Shanghai
+                label:
+                  en_US: Timezone
+                  ja_JP: Timezone
+                  pt_BR: Timezone
+                  zh_Hans: 时区
+                llm_description: null
+                max: null
+                min: null
+                name: timezone
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: 获取时间戳
+              tool_label: 获取时间戳
+              tool_name: localtime_to_timestamp
+              type: builtin
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        desc: ''
+        meta:
+          minimum_dify_version: null
+          version: 0.0.2
+        output_schema: null
+        plugin_unique_identifier: langgenius/agent:0.0.21@74345c311f27b01bb49d8ccd3dcf78c18773a6ca16bf6c561f999b9dae47a55e
+        selected: false
+        title: Agent
+        type: agent
+        version: '2'
+      height: 198
+      id: '1752738297295'
+      position:
+        x: 1949.5618428105054
+        y: 1990.9634232327242
+      positionAbsolute:
+        x: 1949.5618428105054
+        y: 1990.9634232327242
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#1752738297295.text#}}'
+        desc: ''
+        selected: false
+        title: 直接回复 6
+        type: answer
+        variables: []
+      height: 105
+      id: '1752738300708'
+      position:
+        x: 2244.5974383041366
+        y: 1990.9634232327242
+      positionAbsolute:
+        x: 2244.5974383041366
+        y: 1990.9634232327242
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "\ndef main() :\n    null_num = 0\n    return {\n        \"result\"\
+          : null_num,\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: number
+        selected: false
+        title: 初始值0
+        type: code
+        variables: []
+      height: 54
+      id: '1752738677185'
+      position:
+        x: 2009.5802050643647
+        y: 1372.0243823569374
+      positionAbsolute:
+        x: 2009.5802050643647
+        y: 1372.0243823569374
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "\ndef main() :\n    null_str = \"\"\n    return {\n        \"result\"\
+          : null_str,\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 创建null
+        type: code
+        variables: []
+      height: 54
+      id: '17527389889570'
+      position:
+        x: 2351.7472142789493
+        y: 1357.5986252947637
+      positionAbsolute:
+        x: 2351.7472142789493
+        y: 1357.5986252947637
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1752738677185'
+          - result
+          variable_selector:
+          - conversation
+          - finsh
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1752738677185'
+          - result
+          variable_selector:
+          - conversation
+          - first_message
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17527389889570'
+          - result
+          variable_selector:
+          - conversation
+          - Field_of_study
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17527389889570'
+          - result
+          variable_selector:
+          - conversation
+          - Learning_objective
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17527389889570'
+          - result
+          variable_selector:
+          - conversation
+          - Learning_time
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '17527389889570'
+          - result
+          variable_selector:
+          - conversation
+          - Skill_level
+          write_mode: over-write
+        selected: false
+        title: 清除覆盖
+        type: assigner
+        version: '2'
+      height: 228
+      id: '1752739068120'
+      position:
+        x: 2684.7472142789493
+        y: 1340.0243823569374
+      positionAbsolute:
+        x: 2684.7472142789493
+        y: 1340.0243823569374
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#1752740558851.output#}}'
+        desc: ''
+        selected: false
+        title: 直接回复 8
+        type: answer
+        variables: []
+      height: 105
+      id: '1752740550572'
+      position:
+        x: 3521.0371673831883
+        y: 364.17862661523327
+      positionAbsolute:
+        x: 3521.0371673831883
+        y: 364.17862661523327
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        selected: false
+        template: "### 【当前变量状态】\r\n-用户学习领域：{{ Field_of_study }}\r\n-用户学习目标：{{ Learning_objective\
+          \ }}\r\n-用户学习时长：{{ Learning_time }}\r\n-用户学习水平：{{ Skill_level }}"
+        title: 变量检测转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - conversation
+          - Skill_level
+          value_type: string
+          variable: Skill_level
+        - value_selector:
+          - conversation
+          - Learning_time
+          value_type: string
+          variable: Learning_time
+        - value_selector:
+          - conversation
+          - Learning_objective
+          value_type: string
+          variable: Learning_objective
+        - value_selector:
+          - conversation
+          - Field_of_study
+          value_type: string
+          variable: Field_of_study
+      height: 54
+      id: '1752740558851'
+      position:
+        x: 3031.9687705958613
+        y: 372.4049628076117
+      positionAbsolute:
+        x: 3031.9687705958613
+        y: 372.4049628076117
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        author: zyzy
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"使用模板转换就行格式化输出（支持makedown格式）","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1752740640113'
+      position:
+        x: 3031.9687705958613
+        y: 48.32363465431345
+      positionAbsolute:
+        x: 3031.9687705958613
+        y: 48.32363465431345
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        author: zyzy
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"使用直接回复进日志打印","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1752740677502'
+      position:
+        x: 3493.0371673831883
+        y: 56.32363465431345
+      positionAbsolute:
+        x: 3493.0371673831883
+        y: 56.32363465431345
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        desc: ''
+        selected: false
+        template: "\r\n>  ## 信息询问\r\n{{ arg1 }}"
+        title: 询问转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1752734886629'
+          - text
+          value_type: string
+          variable: arg1
+      height: 54
+      id: '1752741022949'
+      position:
+        x: 4014.908915656849
+        y: 357.8903757891099
+      positionAbsolute:
+        x: 4014.908915656849
+        y: 357.8903757891099
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: -22.333410694237955
+      y: -13.17014104477903
+      zoom: 0.6597539553864488

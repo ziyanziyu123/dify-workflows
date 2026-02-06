@@ -1,0 +1,538 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 文章理解助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.6@dd589dc093c8084925858034ab5ec1fdf0d33819f43226c2f8c4a749a9acbbb2
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: true
+        iteration_id: '1752114859180'
+        sourceType: iteration-start
+        targetType: document-extractor
+      id: 1752114859180start-source-1752114866520-target
+      source: 1752114859180start
+      sourceHandle: source
+      target: '1752114866520'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        iteration_id: '1752114859180'
+        sourceType: document-extractor
+        targetType: llm
+      id: 1752114866520-source-1752114870847-target
+      source: '1752114866520'
+      sourceHandle: source
+      target: '1752114870847'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        iteration_id: '1752114859180'
+        sourceType: llm
+        targetType: llm
+      id: 1752114870847-source-1752114882608-target
+      source: '1752114870847'
+      sourceHandle: source
+      target: '1752114882608'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        sourceType: iteration
+        targetType: answer
+      id: 1752114859180-source-answer-target
+      source: '1752114859180'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: list-operator
+      id: 1752113876855-source-1752115226802-target
+      source: '1752113876855'
+      sourceHandle: source
+      target: '1752115226802'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: list-operator
+        targetType: iteration
+      id: 1752115226802-source-1752114859180-target
+      source: '1752115226802'
+      sourceHandle: source
+      target: '1752114859180'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: array
+          max_length: 5
+          options: []
+          required: true
+          type: file-list
+          variable: array
+      height: 90
+      id: '1752113876855'
+      position:
+        x: -59.51775009788281
+        y: 252.29033387376927
+      positionAbsolute:
+        x: -59.51775009788281
+        y: 252.29033387376927
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#1752114859180.output#}}/'
+        desc: ''
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 105
+      id: answer
+      position:
+        x: 1993.8478117998307
+        y: 185.6658292839414
+      positionAbsolute:
+        x: 1993.8478117998307
+        y: 185.6658292839414
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 583
+        is_parallel: false
+        iterator_selector:
+        - '1752115226802'
+        - result
+        output_selector:
+        - '1752114882608'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1752114859180start
+        title: 迭代
+        type: iteration
+        width: 1035
+      height: 583
+      id: '1752114859180'
+      position:
+        x: 896.1891520181655
+        y: 365.8111935317317
+      positionAbsolute:
+        x: 896.1891520181655
+        y: 365.8111935317317
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1035
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1752114859180start
+      parentId: '1752114859180'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 920.1891520181655
+        y: 433.8111935317317
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        is_array_file: false
+        iteration_id: '1752114859180'
+        selected: true
+        title: 文档提取器 2
+        type: document-extractor
+        variable_selector:
+        - '1752114859180'
+        - item
+      height: 92
+      id: '1752114866520'
+      parentId: '1752114859180'
+      position:
+        x: 112.16590507072533
+        y: 65.36098417845426
+      positionAbsolute:
+        x: 1008.3550570888908
+        y: 431.17217771018596
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1752114866520'
+          - text
+        desc: ''
+        isInIteration: true
+        iteration_id: '1752114859180'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 5750ad0a-db13-4256-97ef-eb147f6b3020
+          role: system
+          text: '阅读以下文章内容并执行任务
+
+            {{#1752114866520.text#}}}
+
+            # 任务
+
+
+            - **主要目标**：全面解析文章的结构。
+
+            - **目标**：详细说明文章每个部分的内容。
+
+            - **要求**：尽可能详细地分析。
+
+            - **限制**：无特别的格式限制，但需要保持解析的条理性和逻辑性。
+
+            - **预期输出**：文章结构的详细解析，包括每个部分的主要内容和作用。
+
+
+            # 推理顺序
+
+
+            - **推理部分**：通过仔细阅读文章，识别和解析其结构。
+
+            - **结论部分**：提供每个部分的具体内容和作用。
+
+
+            # 输出格式
+
+
+            - **解析格式**：每个部分应以标题形式列出，后跟对该部分内容的详细说明。
+
+            - **结构形式**：Markdown，以增强可读性。
+
+            - **具体说明**：每个部分的内容和作用，包括但不限于引言、正文、结论、引用等。
+
+
+            # 示例输出
+
+
+            ## 示例文章解析
+
+
+            ### 引言
+
+            - **内容**：介绍研究的背景、目的和重要性。
+
+            - **作用**：吸引读者的注意力，为文章内容提供上下文。
+
+
+            ### 方法
+
+            - **内容**：描述研究的具体方法和步骤，包括实验设计、数据收集和分析技术。
+
+            - **作用**：使读者了解研究的科学性和可重复性。
+
+
+            ### 结果
+
+            - **内容**：展示研究的主要发现和数据。
+
+            - **作用**：提供研究结论的证据基础。
+
+
+            ### 讨论
+
+            - **内容**：解释结果的意义，对比其他研究，提出可能的改进方向。
+
+            - **作用**：帮助读者理解结果的广泛影响和未来研究的潜力。
+
+
+            ### 结论
+
+            - **内容**：总结研究的主要发现和贡献。
+
+            - **作用**：强化文章的核心信息，提供明确的结论。
+
+
+            ### 引用
+
+            - **内容**：列出文章中引用的所有文献。
+
+            - **作用**：提供进一步阅读的资源，确保学术诚信。
+
+
+            # 备注
+
+
+            - **边缘情况**：如果文章结构不典型（例如，缺少某些部分或有额外的部分），应在解析中明确指出这些特殊情况。
+
+            - **重要考虑事项**：解析时应关注文章的逻辑性和连贯性，确保每个部分的内容与文章的整体目标一致。'
+        selected: false
+        title: LLM 3
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752114870847'
+      parentId: '1752114859180'
+      position:
+        x: 292.18733163699403
+        y: 251.0724359852881
+      positionAbsolute:
+        x: 1188.3764836551595
+        y: 616.8836295170198
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        iteration_id: '1752114859180'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 673df388-af16-4aaa-ade9-500ffea8e890
+          role: system
+          text: '阅读以下文章内容并执行任务
+
+            {{#1752114870847.text#}}}
+
+            # 任务
+
+
+            - **主要目标**：全面阅读上文，针对文章各个部分提出尽可能多的问题。
+
+            - **要求**：问题要有意义和价值，值得思考。
+
+            - **限制**：无特定限制。
+
+            - **预期输出**：一系列针对文章各个部分的问题，每个问题都应有深度和思考价值。
+
+
+            # 推理顺序
+
+
+            - **推理部分**：全面阅读文章，分析文章各个部分的内容，思考每个部分可能引发的深层次问题。
+
+            - **结论部分**：提出有意义和有价值的问题，确保问题能够引发深入的思考。
+
+
+            # 输出格式
+
+
+            - **格式**：每个问题单独成行，编号列出。
+
+            - **内容**：针对文章的各个部分（如引言、背景、方法、结果、讨论、结论等）提出问题。
+
+            - **数量**：尽可能多，但每个问题都应有意义和价值。
+
+
+            # 备注
+
+
+            - **边缘情况**：如果文章的某些部分内容较少，可以适当调整问题的数量和深度，但每个问题都应有思考价值。
+
+            - **重要考虑事项**：确保问题能够引导读者深入理解文章内容，而不仅仅是表面的疑问。'
+        selected: false
+        title: LLM 4
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752114882608'
+      parentId: '1752114859180'
+      position:
+        x: 641.2895412130354
+        y: 88.63216368643731
+      positionAbsolute:
+        x: 1537.4786932312009
+        y: 454.443357218169
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        extract_by:
+          enabled: false
+          serial: '1'
+        filter_by:
+          conditions:
+          - comparison_operator: in
+            key: type
+            value:
+            - document
+          enabled: true
+        item_var_type: file
+        limit:
+          enabled: false
+          size: 10
+        order_by:
+          enabled: true
+          key: name
+          value: asc
+        selected: false
+        title: 列表操作
+        type: list-operator
+        var_type: array[file]
+        variable:
+        - '1752113876855'
+        - array
+      height: 92
+      id: '1752115226802'
+      position:
+        x: 354.341224373665
+        y: 443.1704746463733
+      positionAbsolute:
+        x: 354.341224373665
+        y: 443.1704746463733
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids: []
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          top_k: 4
+        query_variable_selector: []
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 54
+      id: '1752659199761'
+      position:
+        x: 426.93603829463103
+        y: 292.5138598961885
+      positionAbsolute:
+        x: 426.93603829463103
+        y: 292.5138598961885
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: -196.6727399619033
+      y: 59.01282392813209
+      zoom: 0.659753955386449

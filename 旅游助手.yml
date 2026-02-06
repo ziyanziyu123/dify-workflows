@@ -1,0 +1,189 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: agent-chat
+  name: 旅游助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.6@dd589dc093c8084925858034ab5ec1fdf0d33819f43226c2f8c4a749a9acbbb2
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/google:0.0.9@d360bbc433f39be1b11909cb9c32e6be4a17ea06af083f9e1c7613bb802bf517
+kind: app
+model_config:
+  agent_mode:
+    enabled: true
+    max_iteration: 5
+    prompt: null
+    strategy: function_call
+    tools:
+    - enabled: true
+      provider_id: google
+      provider_name: google
+      provider_type: builtin
+      tool_label: 谷歌搜索
+      tool_name: google_search
+      tool_parameters:
+        query: ''
+    - enabled: true
+      provider_id: webscraper
+      provider_name: webscraper
+      provider_type: builtin
+      tool_label: 网页爬虫
+      tool_name: webscraper
+      tool_parameters:
+        generate_summary: ''
+        url: ''
+        user_agent: ''
+    - enabled: true
+      provider_id: wikipedia
+      provider_name: wikipedia
+      provider_type: builtin
+      tool_label: 维基百科搜索
+      tool_name: wikipedia_search
+      tool_parameters:
+        language: ''
+        query: ''
+  annotation_reply:
+    enabled: false
+  chat_prompt_config: {}
+  completion_prompt_config: {}
+  dataset_configs:
+    datasets:
+      datasets: []
+    reranking_enable: false
+    retrieval_model: multiple
+    top_k: 4
+  dataset_query_variable: ''
+  external_data_tools: []
+  file_upload:
+    allowed_file_extensions:
+    - .JPG
+    - .JPEG
+    - .PNG
+    - .GIF
+    - .WEBP
+    - .SVG
+    - .MP4
+    - .MOV
+    - .MPEG
+    - .MPGA
+    allowed_file_types: []
+    allowed_file_upload_methods:
+    - remote_url
+    - local_file
+    enabled: false
+    image:
+      detail: high
+      enabled: false
+      number_limits: 3
+      transfer_methods:
+      - remote_url
+      - local_file
+    number_limits: 3
+  model:
+    completion_params:
+      stop: []
+    mode: chat
+    name: deepseek-chat
+    provider: deepseek
+  more_like_this:
+    enabled: false
+  opening_statement: ''
+  pre_prompt: '你是我的专属旅游助手，需要帮我规划一次 [{{destination}}] 的旅行。请结合我的时间（[{{day}} 天）、预算（[不超过{{budget}}]）、兴趣（如自然风光
+    / 历史文化 / 美食探店 / 亲子互动等），提供详细的行程安排，包括交通方式、住宿推荐、必去景点、特色美食及注意事项。
+
+
+    ## 示例
+
+
+    ### 详细旅行计划
+
+
+    **酒店推荐**
+
+    1. 肯辛顿酒店 (了解更多：www.doylecollection.com/hotels/the-kensington-hotel)
+
+    - 评分：4.6⭐
+
+    - 价格：每晚约350美元
+
+    - 简介：坐落在一座摄政时期的联排别墅中，这家优雅的酒店距离南肯辛顿地铁站5分钟步行路程，距离维多利亚和阿尔伯特博物馆10分钟步行路程。
+
+
+    2. 伦勃朗酒店 (了解更多：www.sarova-rembrandthotel.com)
+
+    - 评分：4.3⭐
+
+    - 价格：每晚约130美元
+
+    - 简介：建于1911年，最初是哈罗德百货公司（距离0.4英里）的公寓，这家现代化酒店坐落在维多利亚和阿尔伯特博物馆对面，距离南肯辛顿地铁站（直达希思罗机场）5分钟步行路程。
+
+
+    **第1天 - 抵达和安顿**
+
+    - **上午**：抵达机场。欢迎来到你的冒险之旅！我们的代表将在机场迎接你，确保你顺利入住。
+
+    - **下午**：入住酒店，稍作休息，恢复精力。
+
+    - **晚上**：在住宿周边进行轻松的步行游览，熟悉当地环境。发现附近的用餐选择，享受愉快的第一顿晚餐。
+
+
+    **第2天 - 文化与自然之旅**
+
+    - **上午**：从帝国理工学院开始你的一天，这是世界顶尖的学府之一。享受一次校园导览。
+
+    - **下午**：选择参观自然历史博物馆（以其引人入胜的展览而闻名）或维多利亚和阿尔伯特博物馆（庆祝艺术和设计）。之后，在宁静的海德公园放松，也许还可以在蛇形湖上乘船游览。
+
+    - **晚上**：探索当地美食。我们推荐你在传统的英国酒吧享用晚餐。
+
+
+    **附加服务：**
+
+    - **礼宾服务**：在你停留期间，我们的礼宾服务随时可以协助预订餐厅、购买门票、安排交通，以及满足任何特殊要求，以提升你的体验。
+
+    - **24/7支持**：我们提供全天候支持，以解决你在旅行中可能遇到的任何问题或需求。
+
+
+    祝你旅途愉快，满载丰富经历和美好回忆！'
+  prompt_type: simple
+  retriever_resource:
+    enabled: true
+  sensitive_word_avoidance:
+    configs: []
+    enabled: false
+    type: ''
+  speech_to_text:
+    enabled: false
+  suggested_questions: []
+  suggested_questions_after_answer:
+    enabled: false
+  text_to_speech:
+    enabled: false
+    language: ''
+    voice: ''
+  user_input_form:
+  - text-input:
+      default: ''
+      label: 目的地
+      max_length: 48
+      required: true
+      variable: destination
+  - text-input:
+      default: ''
+      label: 旅行天数
+      max_length: 48
+      required: true
+      variable: day
+  - text-input:
+      default: ''
+      label: 成本预算
+      max_length: 48
+      required: true
+      variable: budget
+version: 0.3.0

@@ -1,0 +1,668 @@
+app:
+  description: 通过填写文件的形式收集信息
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 信息预收集助手（重要）
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.6@dd589dc093c8084925858034ab5ec1fdf0d33819f43226c2f8c4a749a9acbbb2
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/feishu_base:0.0.1@7302a0742fc6caa20c2d9eb710373a7fbdf7369ca4860e1d75d4f6906ff8d54c
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types:
+      - document
+      allowed_file_upload_methods:
+      - local_file
+      enabled: true
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 1
+    opening_statement: '您好，您可以通过这个链接（https://lf9-appstore-sign.oceancloudapi.com/ocean-cloud-tos/b8b32e2b-38d3-48d2-a2f9-9d7a07f44edc.docx?lk3s=edeb9e45&x-expires=1752545682&x-signature=Y2DhrGmnTtTRHUy7ec29%2FCTsxEM%3D
+
+      ），
+
+      下载调查表。填写好后将调查表通过聊天窗口发给我 ，我将会将信息发送给心理咨询师进行预约。如果以前以前已经下载并且填好了，直接发我即可，不需在下载。'
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+    - 我该怎么联系你们？
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: if-else
+      id: 1752137541288-source-1752202403580-target
+      selected: false
+      source: '1752137541288'
+      sourceHandle: source
+      target: '1752202403580'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: if-else
+        targetType: llm
+      id: 1752202403580-false-1752202738633-target
+      selected: false
+      source: '1752202403580'
+      sourceHandle: 'false'
+      target: '1752202738633'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: answer
+      id: 1752202738633-source-1752202501161-target
+      selected: false
+      source: '1752202738633'
+      sourceHandle: source
+      target: '1752202501161'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: answer
+      id: 1752212857453-source-answer-target
+      selected: false
+      source: '1752212857453'
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1752202403580-true-1752201189925-target
+      selected: false
+      source: '1752202403580'
+      sourceHandle: 'true'
+      target: '1752201189925'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: tool
+      id: 1752217780867-source-1752217412071-target
+      selected: false
+      source: '1752217780867'
+      sourceHandle: source
+      target: '1752217412071'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1752201189925-source-1752217780867-target
+      selected: false
+      source: '1752201189925'
+      sourceHandle: source
+      target: '1752217780867'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: tool
+      id: llm-source-1752212857453-target
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: '1752212857453'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: if-else
+        targetType: llm
+      id: 1752219972289-false-llm-target
+      selected: false
+      source: '1752219972289'
+      sourceHandle: 'false'
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: if-else
+        targetType: answer
+      id: 1752219972289-true-1752220011335-target
+      selected: false
+      source: '1752219972289'
+      sourceHandle: 'true'
+      target: '1752220011335'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: template-transform
+      id: 1752217412071-source-1752226606384-target
+      source: '1752217412071'
+      sourceHandle: source
+      target: '1752226606384'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1752226606384-source-1752226616166-target
+      source: '1752226606384'
+      sourceHandle: source
+      target: '1752226616166'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: if-else
+      id: 1752226616166-source-1752219972289-target
+      source: '1752226616166'
+      sourceHandle: source
+      target: '1752219972289'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables: []
+      height: 54
+      id: '1752137541288'
+      position:
+        x: -297.60974175972865
+        y: 189.48455925693884
+      positionAbsolute:
+        x: -297.60974175972865
+        y: 189.48455925693884
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: ''
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-coder
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 3d6e68fc-d856-4312-ac44-4500a7a196bf
+          role: system
+          text: '整理{{#1752201189925.text#}}中的信息，并转换成下面示例的json格式输出据。只整理示例中出现的信息，如：姓名，年龄，联系方式等，不要整理其他无用信息
+
+            示例：
+
+            [{"姓名":"老王","年龄":"45","联系方式":"125694821"，"需要解决的问题":"变得开心"，"是否有过心理咨询":"否"}]
+
+
+            请严格按照以下规则输出：
+
+
+            1.只返回 JSON 数据，不包含任何其他文本（如解释、说明或格式化符号）。
+
+            2.不要使用代码块标记（如json或）。
+
+            3.如果输入中包含敏感信息（如联系方式），请保持原样输出。
+
+            4.确保所有字段名和值都用双引号包裹，符合 JSON 规范。'
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: llm
+      position:
+        x: 2878.6018468913835
+        y: 442.5
+      positionAbsolute:
+        x: 2878.6018468913835
+        y: 442.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: 感谢你的配合，我已帮你预约，请耐心等待电话联系
+        desc: ''
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 118
+      id: answer
+      position:
+        x: 3790.726387247918
+        y: 442.5
+      positionAbsolute:
+        x: 3790.726387247918
+        y: 442.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_array_file: true
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - sys
+        - files
+      height: 92
+      id: '1752201189925'
+      position:
+        x: 697.27581388515
+        y: 225.9690619270861
+      positionAbsolute:
+        x: 697.27581388515
+        y: 225.9690619270861
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 6f4110b9-cbfe-4645-8d10-7958ff07e3cb
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - sys
+            - files
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 126
+      id: '1752202403580'
+      position:
+        x: 254.66934453596036
+        y: 189.48455925693884
+      positionAbsolute:
+        x: 254.66934453596036
+        y: 189.48455925693884
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '{{#1752202738633.text#}}'
+        desc: ''
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 105
+      id: '1752202501161'
+      position:
+        x: 955.5869939063002
+        y: 744.2476783616798
+      positionAbsolute:
+        x: 955.5869939063002
+        y: 744.2476783616798
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: b17f9012-8fd6-45c8-bf79-1d160994db8d
+          role: system
+          text: 根据{{#sys.query#}}礼貌适当回复用户，直接要求用户请上传调查表。下载地址为：https://lf3-appstore-sign.oceancloudapi.com/ocean-cloud-tos/75180370-8f21-44f6-b8ef-4fb6d40d4af6.docx?lk3s=edeb9e45&x-expires=1752285829&x-signature=Z3HnXjrHSW1SQpPZZggzhLXQcB0%3D
+        selected: false
+        title: LLM 2
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752202738633'
+      position:
+        x: 461.3610333124486
+        y: 732.3678139749296
+      positionAbsolute:
+        x: 461.3610333124486
+        y: 732.3678139749296
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        provider_id: feishu_base
+        provider_name: feishu_base
+        provider_type: builtin
+        selected: false
+        title: 新增多条记录
+        tool_configurations:
+          user_id_type:
+            type: constant
+            value: open_id
+        tool_label: 新增多条记录
+        tool_name: add_records
+        tool_parameters:
+          app_token:
+            type: mixed
+            value: https://wcntl40ubv3z.feishu.cn/wiki/JY1twYKmFiKEJhke6HRcMHuansg?table=tbliOJa6eLhcM3aJ&view=vewKJU0WCD
+          records:
+            type: mixed
+            value: '{{#llm.text#}}'
+          table_id:
+            type: mixed
+            value: ''
+          table_name:
+            type: mixed
+            value: ''
+        type: tool
+        version: '2'
+      height: 122
+      id: '1752212857453'
+      position:
+        x: 3322.4772056427114
+        y: 442.5
+      positionAbsolute:
+        x: 3322.4772056427114
+        y: 442.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        provider_id: feishu_base
+        provider_name: feishu_base
+        provider_type: builtin
+        selected: false
+        title: 查询记录
+        tool_configurations:
+          automatic_fields:
+            type: constant
+            value: null
+          page_size:
+            type: constant
+            value: 20
+          user_id_type:
+            type: constant
+            value: open_id
+        tool_label: 查询记录
+        tool_name: search_records
+        tool_parameters:
+          app_token:
+            type: mixed
+            value: https://wcntl40ubv3z.feishu.cn/wiki/JY1twYKmFiKEJhke6HRcMHuansg?table=tbliOJa6eLhcM3aJ&view=vewKJU0WCD
+          field_names:
+            type: mixed
+            value: '["姓名","联系方式"]'
+          filter:
+            type: mixed
+            value: '{{#1752217780867.text#}}'
+          page_token:
+            type: mixed
+            value: ''
+          table_id:
+            type: mixed
+            value: ''
+          table_name:
+            type: mixed
+            value: ''
+        type: tool
+        version: '2'
+      height: 174
+      id: '1752217412071'
+      position:
+        x: 1410.8608618428652
+        y: 442.5
+      positionAbsolute:
+        x: 1410.8608618428652
+        y: 442.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: a57c3b41-507a-4559-91a4-c55e7e2113d3
+          role: system
+          text: "分析{{#1752201189925.text#}}得到姓名和联系方式的数据a和b\n用a,b分别替代下面JSON对象中的$，替换后得到新的JSON对象并输出\n\
+            \"{\n    \"conditions\": [\n        {\n            \"field_name\": \"\
+            姓名\",\n            \"operator\": \"is\",\n            \"value\": [\"$\"\
+            ]\n        },\n        {\n            \"field_name\": \"联系方式\",\n    \
+            \        \"operator\": \"is\",\n            \"value\": [\"$\"]\n     \
+            \   }\n    ],\n    \"conjunction\": \"and\"\n}\"\n\n请严格按照以下规则输出：\n\n1.只返回\
+            \ JSON 数据，不包含任何其他文本（如解释、说明或格式化符号）。\n2.不要使用代码块标记（如json或）。\n3.如果输入中包含敏感信息（如联系方式），请保持原样输出。\n\
+            4.确保所有字段名和值都用双引号包裹，符合 JSON 规范。"
+        selected: false
+        title: LLM 3
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752217780867'
+      position:
+        x: 1113.4207929819381
+        y: 225.9690619270861
+      positionAbsolute:
+        x: 1113.4207929819381
+        y: 225.9690619270861
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is not
+            id: d1bb953b-334e-4916-9aec-f650598833f8
+            value: '0'
+            varType: string
+            variable_selector:
+            - '1752226616166'
+            - text
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支 2
+        type: if-else
+      height: 126
+      id: '1752219972289'
+      position:
+        x: 2350.734530963543
+        y: 98.21580846406675
+      positionAbsolute:
+        x: 2350.734530963543
+        y: 98.21580846406675
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: 请不要重复填写信息表
+        desc: ''
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 102
+      id: '1752220011335'
+      position:
+        x: 2799.150388869848
+        y: -260.45443234897436
+      positionAbsolute:
+        x: 2799.150388869848
+        y: -260.45443234897436
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        selected: true
+        template: '{{ arg1 }}'
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1752217412071'
+          - json
+          variable: arg1
+      height: 54
+      id: '1752226606384'
+      position:
+        x: 1791
+        y: 442.5
+      positionAbsolute:
+        x: 1791
+        y: 442.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 109dd8e6-bca1-44bb-bb82-95c6c31ce41f
+          role: system
+          text: 输出{{#1752226606384.output#}}中字段"'total"对应的数值，不要解释说明
+        selected: false
+        title: LLM 4
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752226616166'
+      position:
+        x: 2117.8571428571427
+        y: 442.5
+      positionAbsolute:
+        x: 2117.8571428571427
+        y: 442.5
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: -889.5228106950335
+      y: -18.382793208742896
+      zoom: 0.8040888484979262

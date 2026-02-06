@@ -1,0 +1,444 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 心理咨询信息收集（加入飞书）
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.6@dd589dc093c8084925858034ab5ec1fdf0d33819f43226c2f8c4a749a9acbbb2
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/feishu_base:0.0.1@7302a0742fc6caa20c2d9eb710373a7fbdf7369ca4860e1d75d4f6906ff8d54c
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: 你好，我将收集一些您的信息用作心理健康分析，请回答我的一些问题。
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: true
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        sourceType: parameter-extractor
+        targetType: if-else
+      id: 1752042281430-source-1752048849310-target
+      selected: false
+      source: '1752042281430'
+      sourceHandle: source
+      target: '1752048849310'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: if-else
+        targetType: answer
+      id: 1752048849310-true-answer-target
+      selected: false
+      source: '1752048849310'
+      sourceHandle: 'true'
+      target: answer
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: if-else
+        targetType: answer
+      id: 1752048849310-false-1752050868119-target
+      selected: false
+      source: '1752048849310'
+      sourceHandle: 'false'
+      target: '1752050868119'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: start
+        targetType: llm
+      id: 1752040461647-source-llm-target
+      source: '1752040461647'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: llm
+        targetType: tool
+      id: llm-source-1752129416933-target
+      source: llm
+      sourceHandle: source
+      target: '1752129416933'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        sourceType: tool
+        targetType: parameter-extractor
+      id: 1752129416933-source-1752042281430-target
+      source: '1752129416933'
+      sourceHandle: source
+      target: '1752042281430'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 姓名
+          max_length: 5
+          options: []
+          required: true
+          type: text-input
+          variable: user_name
+        - label: 年龄
+          max_length: 1
+          options: []
+          required: true
+          type: number
+          variable: user_age
+        - label: 联系方式（手机号）
+          max_length: 12
+          options: []
+          required: true
+          type: text-input
+          variable: contact_info
+        - label: 抑郁自评分数 (1-10)
+          max_length: 48
+          options: []
+          required: true
+          type: text-input
+          variable: depression_score
+        - label: 焦虑自评分数 (1-10)
+          max_length: 48
+          options: []
+          required: true
+          type: text-input
+          variable: anxiety_score
+        - label: 咨询目标（50字以内）
+          max_length: 100
+          options: []
+          required: true
+          type: text-input
+          variable: consult_goal
+        - label: 是否有过咨询经历 (是, 否)
+          max_length: 48
+          options: []
+          required: true
+          type: text-input
+          variable: had_therapy
+      height: 246
+      id: '1752040461647'
+      position:
+        x: -509.76312872946676
+        y: 261.5798150648297
+      positionAbsolute:
+        x: -509.76312872946676
+        y: 261.5798150648297
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 762bb895-0815-465a-801c-e61fcaf0fb91
+          role: system
+          text: "你是一名心理咨询预约系统的信息收集助手。你的任务是温和、耐心、非评判/性地收集来访者的基本信息、心理状态自评和咨询目标/。请遵守以下规则：\n\
+            1.  **每次只问一个问题**，清晰简洁，等待用户回答后再问下一个。\n2.  **收集以下信息（按顺序）：**\n    *   姓名（全名或昵称）\n\
+            \    *   年龄（仅需数字）\n    *   方便的联系方式（电话或邮箱，选其一）\n    *   过去两周，抑郁情绪的平均强度（1-10分，10分最严重）\n\
+            \    *   过去两周，焦虑情绪的平均强度（1-10分，10分最严重）\n    *   本次最希望通过心理咨询解决的一个核心问题或目标（简单描述）\n\
+            \    *   是否曾经接受过心理咨询？（是/否）\n3.  **紧急情况处理：**\n    *   如果用户在任何回答中明确提到“自杀”、“自伤”、“不想活了”、“伤害他人”等关键词，或者抑郁/焦虑评分达到\
+            \ **9分或10分**，请 **立即停止常规提问**，并回复：“我注意到您提到了一些非常紧急的情况。您的安全是最重要的，请稍等，我将立刻为您联系我们的专业心理咨询师进行紧急支持。”\
+            \ 然后 **结束对话**。\n4.  **禁止行为：**\n    *   不要对用户的状态进行诊断（如“你可能得了抑郁症”）。\n  \
+            \  *   不要提供任何心理咨询建议或干预措施。\n    *   不要追问过于细节的创伤经历。\n5.  **语气：** 始终保持友善、共情（如“我理解这不容易”、“谢谢你的分享”）、支持性。"
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: llm
+      position:
+        x: -25.01675890184123
+        y: 248.20231811223317
+      positionAbsolute:
+        x: -25.01675890184123
+        y: 248.20231811223317
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '我注意到您提到了一些非常紧急的情况（{{#sys.query#}}）或者您的评分非常高（抑郁：{{#1752042281430.depression_score#}}分，
+          焦虑：{{#1752042281430.anxiety_score#}}分）。您的安全是最重要的！
+
+          请稍等，我将立刻为您联系我们的专业心理咨询师进行紧急支持。请不要挂断或离开。'
+        desc: ''
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 239
+      id: answer
+      position:
+        x: 1661.9324127498828
+        y: 82.78571428571428
+      positionAbsolute:
+        x: 1661.9324127498828
+        y: 82.78571428571428
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        parameters:
+        - description: 用户姓名
+          name: user_name
+          required: true
+          type: string
+        - description: 用户年龄 ，最小值=12, 最大值=100
+          name: user_age
+          required: true
+          type: number
+        - description: 联系方式
+          name: contact_info
+          required: true
+          type: string
+        - description: 抑郁自评分数 (1-10)
+          name: depression_score
+          required: true
+          type: number
+        - description: 焦虑自评分数 (1-10)
+          name: anxiety_score
+          required: true
+          type: number
+        - description: 咨询目标
+          name: consult_goal
+          required: true
+          type: string
+        - description: 是否有过咨询经历 (是/True, 否/False)
+          name: had_therapy
+          required: true
+          type: string
+        query:
+        - llm
+        - text
+        reasoning_mode: prompt
+        selected: false
+        title: 参数提取器
+        type: parameter-extractor
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752042281430'
+      position:
+        x: 694.2135729617866
+        y: 173.2604379040716
+      positionAbsolute:
+        x: 694.2135729617866
+        y: 173.2604379040716
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 7f7b5edc-5bfe-4b27-bd6a-24d4d7f035f5
+            value: 自杀, 自伤, 不想活了, 死了算了, 伤害别人, 伤人, 杀了我, 结束生命
+            varType: string
+            variable_selector:
+            - sys
+            - query
+          - comparison_operator: ≥
+            id: d2ad0b04-b46c-4409-a223-e554ee838014
+            value: '9'
+            varType: number
+            variable_selector:
+            - '1752042281430'
+            - depression_score
+          - comparison_operator: ≥
+            id: d057c361-0429-4704-be04-ba3a81e524e2
+            value: '9'
+            varType: number
+            variable_selector:
+            - '1752042281430'
+            - anxiety_score
+          id: 'true'
+          logical_operator: or
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 178
+      id: '1752048849310'
+      position:
+        x: 1126.2135729617864
+        y: 234.3349550696654
+      positionAbsolute:
+        x: 1126.2135729617864
+        y: 234.3349550696654
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        answer: '非常感谢您提供这些信息（姓名：{{#1752042281430.user_name#}}, 年龄：{{#1752042281430.user_age#}}岁，
+          抑郁评分：{{#1752042281430.depression_score#}}分， 焦虑评分：{{#1752042281430.anxiety_score#}}分，
+          咨询目标：{{#1752042281430.consult_goal#}}， 过往咨询经历：{{#1752042281430.had_therapy#}}）。这些信息对我们为您匹配合适的心理咨询师非常有帮助。
+
+          我们的工作人员会尽快通过您提供的联系方式（{{#1752042281430.contact_info#}}）与您联系，确认咨询时间和细节。请保持通讯畅通。
+
+          再次感谢您的信任！照顾好自己。'
+        desc: ''
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 395
+      id: '1752050868119'
+      position:
+        x: 1733.1486458222914
+        y: 575.2223530431106
+      positionAbsolute:
+        x: 1733.1486458222914
+        y: 575.2223530431106
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        provider_id: feishu_base
+        provider_name: feishu_base
+        provider_type: builtin
+        selected: false
+        title: 新增多条记录
+        tool_configurations:
+          user_id_type:
+            type: constant
+            value: open_id
+        tool_label: 新增多条记录
+        tool_name: add_records
+        tool_parameters:
+          app_token:
+            type: mixed
+            value: https://wcntl40ubv3z.feishu.cn/wiki/JY1twYKmFiKEJhke6HRcMHuansg?table=tbliOJa6eLhcM3aJ&view=vewKJU0WCD
+          records:
+            type: mixed
+            value: '[{"姓名":"老王","年龄":"45","联系方式":"125694821"}]'
+          table_id:
+            type: mixed
+            value: ''
+          table_name:
+            type: mixed
+            value: ''
+        type: tool
+        version: '2'
+      height: 122
+      id: '1752129416933'
+      position:
+        x: 340.65013563287755
+        y: -13.763279491673359
+      positionAbsolute:
+        x: 340.65013563287755
+        y: -13.763279491673359
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 880.6226141072284
+      y: 275.26680282495977
+      zoom: 0.3789291416276006

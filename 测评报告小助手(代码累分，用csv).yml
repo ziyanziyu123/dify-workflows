@@ -1,0 +1,497 @@
+app:
+  description: 存在问题：xcel文档数据提取不准确
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 测评报告小助手(代码累分，用csv)
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.18@959677bb0c4753407cd1143d5e1548b8de416eb5b38993fcf4630b79d9033e2e
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: qiangxinglin/excel_tools:0.0.1@e6019557a12b0d8436ed924532d043c691504a872e18120a12d79e1b2225628e
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1753523732370-source-1753670874923-target
+      source: '1753523732370'
+      sourceHandle: source
+      target: '1753670874923'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1753670874923-source-1753169184954-target
+      source: '1753670874923'
+      sourceHandle: source
+      target: '1753169184954'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1753523707606-source-1753691219558-target
+      source: '1753523707606'
+      sourceHandle: source
+      target: '1753691219558'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: parameter-extractor
+      id: 1753691219558-source-1753691302483-target
+      source: '1753691219558'
+      sourceHandle: source
+      target: '1753691302483'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: llm
+      id: 1753691302483-source-1753523732370-target
+      source: '1753691302483'
+      sourceHandle: source
+      target: '1753523732370'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1753169055320-source-1753695437826-target
+      source: '1753169055320'
+      sourceHandle: source
+      target: '1753695437826'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: document-extractor
+      id: 1753695437826-source-1753523707606-target
+      source: '1753695437826'
+      sourceHandle: source
+      target: '1753523707606'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 测评结果
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: result
+      height: 90
+      id: '1753169055320'
+      position:
+        x: -1526.026450096597
+        y: 211.70013005670302
+      positionAbsolute:
+        x: -1526.026450096597
+        y: 211.70013005670302
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1753670874923'
+          - result
+          value_type: string
+          variable: text
+        selected: false
+        title: 结束
+        type: end
+      height: 90
+      id: '1753169184954'
+      position:
+        x: 1283.5653703163002
+        y: 217.56393970555843
+      positionAbsolute:
+        x: 1283.5653703163002
+        y: 217.56393970555843
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1753169055320'
+        - result
+      height: 92
+      id: '1753523707606'
+      position:
+        x: -789.6814299351458
+        y: 211.70013005670302
+      positionAbsolute:
+        x: -789.6814299351458
+        y: 211.70013005670302
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 34a72169-98a8-401a-b916-ae4036764ad9
+          role: system
+          text: "分析{{#1753691302483.csvdata#}}将题目和对应答案转换为JSON格式，要求：  \n1. 每个条目包含 `\"\
+            question\"`（题号+题目）和 `\"answer\"`（学生答案）字段；  \n2. 输出为数组，按题目顺序排列。  \n\n**JSON\
+            \ 示例：**  \n```json\n[\n  {\"question\": \"1. 题目内容\", \"answer\": \"答案\"\
+            },  \n  {\"question\": \"2. 题目内容\", \"answer\": \"答案\"}  \n  // 其他题目...\
+            \  \n]\n```  \n\n**处理要求：**  \n- 严格保留题号（如 `1.`, `2.`）和题目原文；  \n- 答案直接填写学生选项（如“经常”“有时”“很少”）。 "
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1753523732370'
+      position:
+        x: 476.25323262900633
+        y: 217.56393970555843
+      positionAbsolute:
+        x: 476.25323262900633
+        y: 217.56393970555843
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\ndef calculate_dimension_scores(responses):\n    # 正向题和反向题的分数映射\n\
+          \    forward_score = {\"从不\": 1, \"很少\": 2, \"有时\": 3, \"经常\": 4, \"总是\"\
+          : 5}\n    reverse_score = {\"从不\": 5, \"很少\": 4, \"有时\": 3, \"经常\": 2, \"\
+          总是\": 1}\n    \n    # 反向题的题目编号（注意是1-based索引）\n    reverse_questions = {2,\
+          \ 5, 9, 13, 16, 20, 23, 26}\n    \n    # 初始化四个维度\n    dimensions = [\"学习潜力\"\
+          , \"学习效能\", \"学习动力\", \"心理健康\"]\n    dimension_scores = {dim: [] for dim\
+          \ in dimensions}\n    \n    # 按顺序分组（每7题一个维度）\n    for i, response in enumerate(responses):\n\
+          \        question_num = i + 1  # 转换为1-based编号\n        dim_index = i //\
+          \ 7    # 0-6=学习潜力，7-13=学习效能，...\n        \n        if dim_index < 4:  #\
+          \ 确保不越界\n            dim = dimensions[dim_index]\n            answer = response[\"\
+          answer\"]\n            \n            # 判断是否为反向题\n            if question_num\
+          \ in reverse_questions:\n                score = reverse_score.get(answer,\
+          \ 0)\n            else:\n                score = forward_score.get(answer,\
+          \ 0)\n            \n            dimension_scores[dim].append(score)\n  \
+          \  \n    # 计算每个维度的平均分 ×20\n    result = {}\n    for dim, scores in dimension_scores.items():\n\
+          \        avg = sum(scores) / len(scores) if scores else 0\n        result[dim]\
+          \ = round(avg * 20, 2)\n    \n    return result\n\ndef main(arg1: str) ->\
+          \ dict:\n    try:\n        # 清理输入字符串中的JSON标记\n        content = arg1.strip().replace(\"\
+          ```json\", \"\").replace(\"```\", \"\")\n        \n        # 解析JSON数组\n\
+          \        responses = json.loads(content)\n        \n        # 计算各维度分数\n\
+          \        scores = calculate_dimension_scores(responses)\n        \n    \
+          \    # 转换为 Array[String] 格式\n        result_array = [f\"{dim}:{score}\"\
+          \ for dim, score in scores.items()]\n        \n        # 返回 Dify 要求的格式\n\
+          \        return {\"result\": result_array}\n    \n    except Exception as\
+          \ e:\n        return {\"error\": str(e)}"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1753523732370'
+          - text
+          value_type: string
+          variable: arg1
+      height: 54
+      id: '1753670874923'
+      position:
+        x: 828.846847448895
+        y: 217.56393970555843
+      positionAbsolute:
+        x: 828.846847448895
+        y: 217.56393970555843
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 8fbbdfa1-403c-4093-aaa5-469bc4116cbc
+          role: system
+          text: "#角色\n你是一位数据整理专家,精通数据格式整理和数据格式转换 \n#数据\n文档提取器{{#1753523707606.text#}}\n\
+            #任务\n-将数据转换成csv格式"
+        selected: false
+        title: LLM 2
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1753691219558'
+      position:
+        x: -426.7472108873087
+        y: 211.70013005670302
+      positionAbsolute:
+        x: -426.7472108873087
+        y: 211.70013005670302
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        instruction: '#任务
+
+          -提取csv中字符串'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        parameters:
+        - description: 所有题目和回答的数据
+          name: csvdata
+          required: false
+          type: string
+        query:
+        - '1753691219558'
+        - text
+        reasoning_mode: prompt
+        selected: false
+        title: 参数提取器
+        type: parameter-extractor
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1753691302483'
+      position:
+        x: -27.914908646411845
+        y: 217.56393970555843
+      positionAbsolute:
+        x: -27.914908646411845
+        y: 217.56393970555843
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Upload file.
+            ja_JP: Upload file.
+            pt_BR: Upload file.
+            zh_Hans: 上传的文件.
+          label:
+            en_US: File
+            ja_JP: File
+            pt_BR: File
+            zh_Hans: 文件
+          llm_description: Upload file.
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          file: ''
+        provider_id: qiangxinglin/excel_tools/excel_tools
+        provider_name: qiangxinglin/excel_tools/excel_tools
+        provider_type: builtin
+        selected: false
+        title: Excel转Json
+        tool_configurations: {}
+        tool_description: 将Excel转换为Json。
+        tool_label: Excel转Json
+        tool_name: excel2json
+        tool_parameters:
+          file:
+            type: variable
+            value:
+            - '1753169055320'
+            - result
+        type: tool
+        version: '2'
+      height: 86
+      id: '1753695437826'
+      position:
+        x: -1137.2666672583323
+        y: 217.56393970555843
+      positionAbsolute:
+        x: -1137.2666672583323
+        y: 217.56393970555843
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        desc: ''
+        headers: ''
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求
+        type: http-request
+        url: ''
+        variables: []
+      height: 84
+      id: '1753696749731'
+      position:
+        x: -863.2666672583329
+        y: -172.4360602944405
+      positionAbsolute:
+        x: -863.2666672583329
+        y: -172.4360602944405
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 868.4761679640637
+      y: 136.9665650830541
+      zoom: 0.5000000000000013

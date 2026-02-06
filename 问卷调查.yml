@@ -1,0 +1,494 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 问卷调查
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.18@959677bb0c4753407cd1143d5e1548b8de416eb5b38993fcf4630b79d9033e2e
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: knowledge-retrieval
+      id: 1752744413831-source-1752744587677-target
+      source: '1752744413831'
+      sourceHandle: source
+      target: '1752744587677'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1752744587677-source-1752744594269-target
+      source: '1752744587677'
+      sourceHandle: source
+      target: '1752744594269'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1752744594269-source-1752744602962-target
+      source: '1752744594269'
+      sourceHandle: source
+      target: '1752744602962'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1752744602962-source-1752744610748-target
+      source: '1752744602962'
+      sourceHandle: source
+      target: '1752744610748'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1752744610748-true-1752744634258-target
+      source: '1752744610748'
+      sourceHandle: 'true'
+      target: '1752744634258'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1752744610748-false-1752744637055-target
+      source: '1752744610748'
+      sourceHandle: 'false'
+      target: '1752744637055'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1752744634258-source-1752744642992-target
+      source: '1752744634258'
+      sourceHandle: source
+      target: '1752744642992'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1752744637055-source-1752744647364-target
+      source: '1752744637055'
+      sourceHandle: source
+      target: '1752744647364'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: query
+          max_length: 48
+          options: []
+          required: true
+          type: text-input
+          variable: query
+        - label: index
+          max_length: 48
+          options: []
+          required: true
+          type: number
+          variable: index
+        - label: history
+          max_length: 100
+          options: []
+          required: false
+          type: text-input
+          variable: history
+      height: 142
+      id: '1752744413831'
+      position:
+        x: 80.4822022531846
+        y: 272
+      positionAbsolute:
+        x: 80.4822022531846
+        y: 272
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        dataset_ids:
+        - KPKzBTAv9Ai9eGUHLi+r7fQnQTUk1OPY1kZOSq7aiYyaL5DCwPtiA6h/H+WJ9sHv
+        desc: ''
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          reranking_model:
+            model: BAAI/bge-reranker-v2-m3
+            provider: langgenius/siliconflow/siliconflow
+          score_threshold: null
+          top_k: 4
+        query_variable_selector:
+        - '1752744413831'
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 92
+      id: '1752744587677'
+      position:
+        x: 370.273127158041
+        y: 272
+      positionAbsolute:
+        x: 370.273127158041
+        y: 272
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1752744587677'
+          - result
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: aa5ee492-f038-4abc-85b3-09c0868674ad
+          role: system
+          text: '以下是上下文内容:
+
+            <content>
+
+            {{#context#}}
+
+            </content>
+
+
+            使用JSON输出量表中所有问题的及选项的数组。
+
+            如:questions: ["xxx", "xxx"]
+
+            options:["A、XXXX", "B、XXX"]
+
+            选项只允许使用A、B不允许使用1、2、3、4
+
+
+            '
+        selected: false
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752744594269'
+      position:
+        x: 688.5088279113163
+        y: 272
+      positionAbsolute:
+        x: 688.5088279113163
+        y: 272
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "import json\n\ndef main(arg1: str) -> dict:\n    # 修复缩进：函数体内的代码需要统一缩进\n\
+          \    content = arg1.replace(\"```json\", \"\")\n    content = content.replace(\"\
+          ```\", \"\")\n    content = json.loads(content)\n    questions = content['questions']\n\
+          \    options = content['options']\n    return {\n        \"questions\":\
+          \ questions,\n        \"options\": options,\n        \"count\": len(questions)\n\
+          \    }"
+        code_language: python3
+        desc: ''
+        outputs:
+          count:
+            children: null
+            type: number
+          options:
+            children: null
+            type: array[string]
+          questions:
+            children: null
+            type: array[string]
+        selected: true
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1752744594269'
+          - text
+          value_type: string
+          variable: arg1
+      height: 54
+      id: '1752744602962'
+      position:
+        x: 980.8805337981951
+        y: 272
+      positionAbsolute:
+        x: 980.8805337981951
+        y: 272
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: <
+            id: 4e6c10b5-1918-4a52-b25c-fc9ab3b79da4
+            value: '5'
+            varType: number
+            variable_selector:
+            - '1752744413831'
+            - index
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 126
+      id: '1752744610748'
+      position:
+        x: 1292.997566722952
+        y: 259.8742674679168
+      positionAbsolute:
+        x: 1292.997566722952
+        y: 259.8742674679168
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 4ff2ad80-e850-414c-a47c-08b0698f8729
+          role: system
+          text: '输出{{#1752744602962.questions#}}中的第 开始{{#1752744413831.index#}}个元
+
+            素作为问题。
+
+            输出{{#1752744602962.options#}}中的所有选项作为问题的可选签
+
+            案。
+
+            你只需要输出问题和答案选项,等待用户回答。'
+        selected: false
+        title: 测试题
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752744634258'
+      position:
+        x: 1617.8533828253085
+        y: 174
+      positionAbsolute:
+        x: 1617.8533828253085
+        y: 174
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1752744587677'
+          - result
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-R1
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: acfde91e-9c38-4648-88bd-f76689b73e98
+          role: system
+          text: '以下是上下文:
+
+            {{#context#}}
+
+            历史回答:
+
+            {{#1752744413831.history#}}
+
+            请根据评分规则给用户所有的历史回答打分,输出评分及评估报
+
+            告。'
+        selected: false
+        title: 评分及评估报告
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1752744637055'
+      position:
+        x: 1599.3609841784546
+        y: 378
+      positionAbsolute:
+        x: 1599.3609841784546
+        y: 378
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1752744634258'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 测试题
+        type: end
+      height: 90
+      id: '1752744642992'
+      position:
+        x: 1929.1486983549967
+        y: 174
+      positionAbsolute:
+        x: 1929.1486983549967
+        y: 174
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1752744637055'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 评分及报告
+        type: end
+      height: 90
+      id: '1752744647364'
+      position:
+        x: 1907.3195079107732
+        y: 378
+      positionAbsolute:
+        x: 1907.3195079107732
+        y: 378
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: -236.23956553694427
+      y: 17.687480723113424
+      zoom: 0.7578582832552012

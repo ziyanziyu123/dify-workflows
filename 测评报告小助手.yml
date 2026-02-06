@@ -1,0 +1,570 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 测评报告小助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.18@959677bb0c4753407cd1143d5e1548b8de416eb5b38993fcf4630b79d9033e2e
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: bowenliang123/md_exporter:1.8.0@aa15ca94651e608fa2defef440cc5bbd22884053168bd2d41d132d5d1b021129
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1753169055320-source-1753260239418-target
+      source: '1753169055320'
+      sourceHandle: source
+      target: '1753260239418'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: document-extractor
+      id: 1753260239418-source-1753264922566-target
+      source: '1753260239418'
+      sourceHandle: source
+      target: '1753264922566'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1753410242836-source-1753410345626-target
+      source: '1753410242836'
+      sourceHandle: source
+      target: '1753410345626'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1753264922566-source-1753410242836-target
+      source: '1753264922566'
+      sourceHandle: source
+      target: '1753410242836'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1753410345626-source-1753169184954-target
+      source: '1753410345626'
+      sourceHandle: source
+      target: '1753169184954'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1753264922566-source-1753169116969-target
+      source: '1753264922566'
+      sourceHandle: source
+      target: '1753169116969'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1753423635312-source-1753169184954-target
+      source: '1753423635312'
+      sourceHandle: source
+      target: '1753169184954'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1753169116969-source-1753423635312-target
+      source: '1753169116969'
+      sourceHandle: source
+      target: '1753423635312'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 量表
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: scale
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 测评结果
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: result
+        - label: 姓名
+          max_length: 48
+          options: []
+          required: true
+          type: text-input
+          variable: name
+      height: 142
+      id: '1753169055320'
+      position:
+        x: -765.8102843826382
+        y: 270.6390158215458
+      positionAbsolute:
+        x: -765.8102843826382
+        y: 270.6390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.5
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - edition_type: basic
+          id: b590ba22-a11b-43c2-99f2-266f60d35e8c
+          role: system
+          text: "请直接给出答案，不要解释推理过程，也不要输出任何<think>标签。\n请根据以下提供的测试报告模板、中小学生学习力发展评估量表（CLDA-30）的信息{{#1753260239418.text#}}，以及某个学生的具体测试结果{{#1753264922566.text#}}，生成一份完整的测试报告。确保报告逻辑清晰、语言专业且易于理解。\n\
+            \n### 测试报告模板：\n**中小学生学习力发展评估报告**  \n**一、个人信息**  \n- 姓名：[输入姓名]  \n- 年龄：[输入年龄]\
+            \  \n- 性别：[输入性别]  \n- 学段：[输入年级]  \n- 测试日期：[输入测试日期]  \n\n**二、测试概况**  \n\
+            - 测试工具：中小学生学习力发展评估量表（CLDA-30）  \n- 测试目的：评估学生在学习潜力、学习效能、学习动力和心理健康四个维度的发展水平，识别优势与待改进领域。\
+            \  \n- 测试说明：基于Likert五级计分（1=从不，2=很少，3=有时，4=经常，5=总是），总题量28题，测试时长约15分钟。 \
+            \ \n\n**三、测试结果摘要**  \n- 总分：[总分值]（等级：[高/中/低]）  \n  - 等级解释：高（80-100）：显著优势；中（60-79）：正常发展；低（0-59）：需重点干预。\
+            \  \n- 各维度得分概览：  \n  - 学习潜力：[得分]（等级：[高/中/低]）  \n  - 学习效能：[得分]（等级：[高/中/低]）\
+            \  \n  - 学习动力：[得分]（等级：[高/中/低]）  \n  - 心理健康：[得分]（等级：[高/中/低]）  \n\n**四、详细维度分析**\
+            \  \n- **学习潜力**  \n  - 得分：[得分]（等级：[高/中/低]）  \n  - 典型行为描述：[根据得分区间引用量表的描述，例如：80-100分对应“具备多元认知能力，主动优化学习方法...”]\
+            \  \n  - 细分维度表现：  \n    - 认知能力：[简要分析，基于相关题目得分]  \n    - 学习策略：[简要分析，基于相关题目得分]\
+            \  \n\n- **学习效能**  \n  - 得分：[得分]（等级：[高/中/低]）  \n  - 典型行为描述：[引用量表描述]  \n\
+            \  - 细分维度表现：  \n    - 成果达成：[简要分析]  \n    - 时间管理：[简要分析]  \n\n- **学习动力**\
+            \  \n  - 得分：[得分]（等级：[高/中/低]）  \n  - 典型行为描述：[引用量表描述]  \n  - 细分维度表现：  \n\
+            \    - 内在动机：[简要分析]  \n    - 目标导向：[简要分析]  \n\n- **心理健康**  \n  - 得分：[得分]（等级：[高/中/低]）\
+            \  \n  - 典型行为描述：[引用量表描述]  \n  - 细分维度表现：  \n    - 情绪调节：[简要分析]  \n    -\
+            \ 压力应对：[简要分析]  \n\n**五、常模比较**  \n- 与同龄人参考值比较：  \n  - [年龄段，如小学/初中/高中]常模：总均分[参考值，如72±8]\
+            \  \n  - 学生表现：[描述，例如：总分高于/低于同龄平均，在XX维度表现突出/不足]  \n- 关键区分点：[引用量表常模建议，如小学生重点关注情绪表达，初中生关注学习动力波动等]\
+            \  \n\n**六、综合建议**  \n- 优势强化：[基于高分维度，提供具体建议]  \n- 待改进领域：[基于低分维度，提供针对性建议，如学习方法、时间管理、动机提升或心理支持]\
+            \  \n- 长期发展指导：[结合年龄和常模，给出可操作的策略]  \n\n**七、注意事项**  \n- 结果解读需结合具体案例，避免单一维度结论。\
+            \  \n- 本报告基于自陈量表，可能存在主观偏差，建议辅以教师或家长观察。  \n- 避免在考试前后72小时使用本报告决策。  \n\n\
+            ### 量表信息：\n- **维度与题目**：共4个维度，各7题（5个正向题，2个反向题标注[R]）。  \n  - 学习潜力：题1-7（认知能力、学习策略）\
+            \  \n  - 学习效能：题8-14（成果达成、时间管理）  \n  - 学习动力：题15-21（内在动机、目标导向）  \n  - 心理健康：题22-28（情绪调节、压力应对）\
+            \  \n- **记分规则**：  \n  1. 反向题[R]计分转换：1→5，2→4，3→3，4→2，5→1。  \n  2. 各维度得分\
+            \ = （模块题目总分 / 7） × 20（总分范围0-100）。  \n  3. 等级划分：高（80-100）、中（60-79）、低（0-59）。\
+            \  \n- **典型行为描述**：直接引用量表结果解释部分的描述（如学习潜力80-100分对应“具备多元认知能力...”）。  \n- **常模参考**：\
+            \  \n  - 小学（6-12岁）：总均分72±8，关注情绪表达。  \n  - 初中（12-15岁）：总均分68±10，学习动力易波动。\
+            \  \n  - 高中（15-18岁）：总均分65±12，关键在时间管理与压力应对。  \n\n### 测试结果输入：\n- **个人信息**：提供学生姓名、年龄、性别、学校、年级和测试日期。\
+            \  \n- **原始答案**：提供28题的答案列表（1-5），例如：[1,2,3,4,5,1,2,...]。  \n  （或直接提供**已计算的得分**：如果输入各维度得分，需包括总分和四个维度的原始分数。）\
+            \  \n\n### 生成指令：\n1. **处理输入数据**：  \n   - 如果提供原始答案，先应用记分规则：转换反向题计分，计算每个维度的总分，再换算为维度得分（公式：（总分/7）×20），最后计算总分（四个维度得分的平均值）。\
+            \  \n   - 如果提供已计算的得分，直接使用。  \n2. **填充模板**：  \n   - 在“测试结果摘要”中填入总分和维度得分，并标注等级（高/中/低）。\
+            \  \n   - 在“详细维度分析”中，引用量表的典型行为描述（匹配得分区间），并简要分析细分维度表现（基于相关题目得分趋势）。  \n\
+            \   - 在“常模比较”中，根据学生年龄选择对应常模（小学/初中/高中），比较总分和维度，并引用关键区分点。  \n3. **生成个性化内容**：\
+            \  \n   - “综合建议”需基于得分等级和常模比较，提供具体、可操作的建议（如低学习效能建议时间管理训练）。  \n   - 语言需专业、中立，避免主观判断。\
+            \  \n4. **输出格式**：以Markdown结构输出完整报告，不添加额外解释。\n"
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1753169116969'
+      position:
+        x: 753.8167602791818
+        y: 153.8061862857183
+      positionAbsolute:
+        x: 753.8167602791818
+        y: 153.8061862857183
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1753410345626'
+          - files
+          value_type: array[file]
+          variable: result
+        - value_selector:
+          - '1753423635312'
+          - files
+          value_type: array[file]
+          variable: report
+        selected: false
+        title: 结束
+        type: end
+      height: 116
+      id: '1753169184954'
+      position:
+        x: 1882.6984403576776
+        y: 144.9654349949754
+      positionAbsolute:
+        x: 1882.6984403576776
+        y: 144.9654349949754
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1753169055320'
+        - scale
+      height: 92
+      id: '1753260239418'
+      position:
+        x: -266.8315083569804
+        y: 270.6390158215458
+      positionAbsolute:
+        x: -266.8315083569804
+        y: 270.6390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_array_file: false
+        selected: false
+        title: 文档提取器 2
+        type: document-extractor
+        variable_selector:
+        - '1753169055320'
+        - result
+      height: 92
+      id: '1753264922566'
+      position:
+        x: 283.0204558849789
+        y: 270.6390158215458
+      positionAbsolute:
+        x: 283.0204558849789
+        y: 270.6390158215458
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 9ef2430b-6d94-4fae-83b5-d5e0b03733e7
+          role: system
+          text: "请严格遵循以下规则处理E{{#1753264922566.text#}}文本并输出结果：\n1. **仅输出核心信息**：\n \
+            \  - 姓名（自动识别含\"姓名\"/\"名字\"的列）\n   - 学段（自动识别含\"学段\"/\"年级\"的列）\n   - 总分（自动识别含\"\
+            总分\"/\"得分\"的列）\n   - 28道题的答案表格\n\n2. **输出格式**（严格使用此结构，不添加任何额外文本）：\n```\n\
+            **姓名**：{值}\n**学段**：{值}\n\n| 题号 | 问题描述 | 答案 |\n|------|----------|------|\n\
+            | 1    | {完整题目描述} | {原始答案} |\n...（完整28行）\n```\n\n3. **处理规则**：\n   - 问题描述保留原始文本（含[R]标记）\n\
+            \   - 答案直接显示单元格原始值（不转换/不解释）\n   - 忽略所有无关列（如元数据、空白列等）\n   - 每题独立一行，不合并/不分组\n\
+            \n4. **禁止输出**：\n   - 实现说明\n   - 数据处理注释\n   - 额外分析或解释\n   - 任何非指定格式的文本\n\
+            \n> 示例输出（基于您提供的数据）：\n```\n**姓名**：小黑子\n**学段**：初中\n**总分**：77\n\n| 题号 | 问题描述\
+            \ | 答案 |\n|------|----------|------|\n| 1 | 遇到难题时，我会尝试多种方法解决 | 有时 |\n\
+            | 2 | 学习新知识后，我很少会整理知识框架 | 经常 |\n| 3 | 我会定期总结错题并分析原因 | 很少 |\n...（剩余25行）\n\
+            ```"
+        selected: false
+        title: LLM 2
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 90
+      id: '1753410242836'
+      position:
+        x: 745.0336694427161
+        y: 508.29989941437043
+      positionAbsolute:
+        x: 745.0336694427161
+        y: 508.29989941437043
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Markdown text
+            ja_JP: Markdown text
+            pt_BR: Markdown text
+            zh_Hans: Markdown格式文本
+          label:
+            en_US: Markdown text
+            ja_JP: Markdown text
+            pt_BR: Markdown text
+            zh_Hans: Markdown格式文本
+          llm_description: ''
+          max: null
+          min: null
+          name: md_text
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Filename of the output file
+            ja_JP: Filename of the output file
+            pt_BR: Filename of the output file
+            zh_Hans: 输出文件名
+          label:
+            en_US: Filename of the output file
+            ja_JP: Filename of the output file
+            pt_BR: Filename of the output file
+            zh_Hans: 输出文件名
+          llm_description: ''
+          max: null
+          min: null
+          name: output_filename
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          md_text: ''
+          output_filename: ''
+        provider_id: bowenliang123/md_exporter/md_exporter
+        provider_name: bowenliang123/md_exporter/md_exporter
+        provider_type: builtin
+        selected: false
+        title: 测评结果
+        tool_configurations: {}
+        tool_description: 将 Markdown 转换为 PDF 文件的工具
+        tool_label: Markdown 转 PDF 文件
+        tool_name: md_to_pdf
+        tool_parameters:
+          md_text:
+            type: mixed
+            value: '{{#1753410242836.text#}}'
+          output_filename:
+            type: mixed
+            value: '{{#1753169055320.name#}}-测评结果'
+        type: tool
+        version: '2'
+      height: 86
+      id: '1753410345626'
+      position:
+        x: 1154.0775025054165
+        y: 508.29989941437043
+      positionAbsolute:
+        x: 1154.0775025054165
+        y: 508.29989941437043
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Markdown text
+            ja_JP: Markdown text
+            pt_BR: Markdown text
+            zh_Hans: Markdown格式文本
+          label:
+            en_US: Markdown text
+            ja_JP: Markdown text
+            pt_BR: Markdown text
+            zh_Hans: Markdown格式文本
+          llm_description: ''
+          max: null
+          min: null
+          name: md_text
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Filename of the output file
+            ja_JP: Filename of the output file
+            pt_BR: Filename of the output file
+            zh_Hans: 输出文件名
+          label:
+            en_US: Filename of the output file
+            ja_JP: Filename of the output file
+            pt_BR: Filename of the output file
+            zh_Hans: 输出文件名
+          llm_description: ''
+          max: null
+          min: null
+          name: output_filename
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          md_text: ''
+          output_filename: ''
+        provider_id: bowenliang123/md_exporter/md_exporter
+        provider_name: bowenliang123/md_exporter/md_exporter
+        provider_type: builtin
+        selected: false
+        title: Markdown 转 DOCX 文件
+        tool_configurations: {}
+        tool_description: 将 Markdown 转换为 DOCX 文件的工具
+        tool_label: Markdown 转 DOCX 文件
+        tool_name: md_to_docx
+        tool_parameters:
+          md_text:
+            type: mixed
+            value: '{{#1753169116969.text#}}'
+          output_filename:
+            type: mixed
+            value: '{{#1753169055320.name#}}-测评报告'
+        type: tool
+        version: '2'
+      height: 86
+      id: '1753423635312'
+      position:
+        x: 1201.0949214768543
+        y: 153.8061862857183
+      positionAbsolute:
+        x: 1201.0949214768543
+        y: 153.8061862857183
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: -219.5328371280997
+      y: 95.80971099680335
+      zoom: 0.7578582832552005
